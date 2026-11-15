@@ -1,0 +1,18 @@
+schema: 1
+id: org.fleet.ratiocolors
+name: Ratio Colors
+description: Color torrent list rows by ratio thresholds.
+version: 1.0.0
+api: ">=1.0.0 <2.0.0"
+engines:
+  - rtorrent
+capabilities:
+  - storage.read
+  - storage.write
+frontend:
+  type: declarative
+  entry: ui/extension.json
+backend:
+  type: process
+  executable: bin/ratiocolors-worker
+  protocol: jsonrpc-2

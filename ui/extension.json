@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "extensionId": "org.fleet.ratiocolors",
+  "pages": [
+    {
+      "id": "colors",
+      "title": "Ratio Colors",
+      "route": "/ext/org.fleet.ratiocolors/colors"
+    }
+  ],
+  "actions": [
+    {
+      "id": "reset-defaults",
+      "label": "Reset default thresholds",
+      "target": "global",
+      "danger": true
+    }
+  ],
+  "panels": [
+    {
+      "id": "ratiocolor-settings",
+      "title": "Ratio Colors",
+      "placement": "settings"
+    }
+  ],
+  "forms": [
+    {
+      "id": "ratiocolor-settings",
+      "title": "Ratio color thresholds",
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "Enabled",
+          "kind": "boolean",
+          "help": "Master switch for this worker."
+        },
+        {
+          "name": "lowMax",
+          "label": "Low band max ratio (exclusive)",
+          "kind": "number",
+          "required": true
+        },
+        {
+          "name": "midMax",
+          "label": "Mid band max ratio (exclusive)",
+          "kind": "number",
+          "required": true
+        },
+        {
+          "name": "lowColor",
+          "label": "Low color (CSS)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "name": "midColor",
+          "label": "Mid color (CSS)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "name": "highColor",
+          "label": "High color (CSS)",
+          "kind": "text",
+          "required": true
+        }
+      ],
+      "description": "Adjust Ratio color thresholds — essentials first, extras under More options."
+    }
+  ]
+}
