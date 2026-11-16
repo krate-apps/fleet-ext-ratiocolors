@@ -12,16 +12,43 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.ratiocolors</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Ratio color thresholds
+
+Band thresholds only — low/mid/high colors come from the active theme (--fleet-ratio-*).
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Low band max ratio (exclusive) (`lowMax`) | number (step=0.01) | yes | Decimals allowed (e.g. 0.5 or 1). Ratios below this use the theme low color. Placeholder: `1.0` |
+| Mid band max ratio (exclusive) (`midMax`) | number (step=0.01) | yes | Decimals allowed (e.g. 1.5 or 2). Must be greater than the low max. Placeholder: `2.0` |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Reset default thresholds | Destructive; Target: `global` |
+
+<!-- fleet-config:end -->
 
 ## Install
 
