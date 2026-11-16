@@ -27,45 +27,33 @@
     {
       "id": "ratiocolor-settings",
       "title": "Ratio color thresholds",
+      "description": "Band thresholds only — low/mid/high colors come from the active theme (--fleet-ratio-*).",
       "fields": [
         {
           "name": "enabled",
           "label": "Enabled",
           "kind": "boolean",
-          "help": "Master switch for this worker."
+          "help": "Master switch for ratio coloring in the torrent list."
         },
         {
           "name": "lowMax",
           "label": "Low band max ratio (exclusive)",
           "kind": "number",
-          "required": true
+          "required": true,
+          "step": 0.01,
+          "placeholder": "1.0",
+          "help": "Decimals allowed (e.g. 0.5 or 1). Ratios below this use the theme low color."
         },
         {
           "name": "midMax",
           "label": "Mid band max ratio (exclusive)",
           "kind": "number",
-          "required": true
-        },
-        {
-          "name": "lowColor",
-          "label": "Low color (CSS)",
-          "kind": "text",
-          "required": true
-        },
-        {
-          "name": "midColor",
-          "label": "Mid color (CSS)",
-          "kind": "text",
-          "required": true
-        },
-        {
-          "name": "highColor",
-          "label": "High color (CSS)",
-          "kind": "text",
-          "required": true
+          "required": true,
+          "step": 0.01,
+          "placeholder": "2.0",
+          "help": "Decimals allowed (e.g. 1.5 or 2). Must be greater than the low max."
         }
-      ],
-      "description": "Adjust Ratio color thresholds — essentials first, extras under More options."
+      ]
     }
   ]
 }

@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"strings"
 	"sync"
 	"time"
 )
@@ -19,12 +18,9 @@ type request struct {
 }
 
 type settings struct {
-	Enabled   bool    `json:"enabled"`
-	LowMax    float64 `json:"lowMax"`
-	MidMax    float64 `json:"midMax"`
-	LowColor  string  `json:"lowColor"`
-	MidColor  string  `json:"midColor"`
-	HighColor string  `json:"highColor"`
+	Enabled bool    `json:"enabled"`
+	LowMax  float64 `json:"lowMax"`
+	MidMax  float64 `json:"midMax"`
 }
 
 var (
@@ -43,7 +39,8 @@ func main() {
 	in := bufio.NewScanner(os.Stdin)
 	in.Buffer(make([]byte, 0, 64*1024), 8<<20)
 	for in.Scan() {
-		line := in.Bytes()
+		// Copy scanner bytes: host replies use json.RawMessage that must outlive the next Scan.
+		line := append([]byte(nil), in.Bytes()...)
 		if len(line) == 0 {
 			continue
 		}
@@ -85,69 +82,63 @@ func main() {
 		if err := json.Unmarshal(line, &req); err != nil {
 			continue
 		}
-		switch req.Method {
-		case "fleet.handshake", "fleet.ping", "ext.activate", "ext.deactivate", "ext.health", "ext.upgrade":
-			reply(req.ID, map[string]any{"ok": true})
-		case "fleet.shutdown":
-			reply(req.ID, map[string]any{"ok": true})
+		// Handle off the read loop so hostCall replies can be scanned.
+		go handleRequest(req)
+	}
+}
+
+func handleRequest(req request) {
+	switch req.Method {
+	case "fleet.handshake", "fleet.ping", "ext.activate", "ext.deactivate", "ext.health", "ext.upgrade":
+		reply(req.ID, map[string]any{"ok": true})
+	case "fleet.shutdown":
+		reply(req.ID, map[string]any{"ok": true})
+		os.Exit(0)
+	case "ext.ratiocolors.getSettings":
+		st, err := loadSettings()
+		if err != nil {
+			replyErr(req.ID, err.Error())
 			return
-		case "ext.ratiocolors.getSettings":
-			st, err := loadSettings()
-			if err != nil {
-				replyErr(req.ID, err.Error())
-				continue
-			}
-			reply(req.ID, st)
-		case "ext.ratiocolors.saveSettings":
-			var st settings
-			if err := json.Unmarshal(req.Params, &st); err != nil {
-				replyErr(req.ID, "invalid settings")
-				continue
-			}
-			if err := validateSettings(st); err != nil {
-				replyErr(req.ID, err.Error())
-				continue
-			}
-			if err := saveSettings(&st); err != nil {
-				replyErr(req.ID, err.Error())
-				continue
-			}
-			reply(req.ID, st)
-		case "ext.ratiocolors.resetDefaults":
-			st := defaultSettings()
-			if err := saveSettings(&st); err != nil {
-				replyErr(req.ID, err.Error())
-				continue
-			}
-			reply(req.ID, st)
-		default:
-			replyErr(req.ID, fmt.Sprintf("method not found: %s", req.Method))
 		}
+		reply(req.ID, st)
+	case "ext.ratiocolors.saveSettings":
+		var st settings
+		if err := json.Unmarshal(req.Params, &st); err != nil {
+			replyErr(req.ID, "invalid settings")
+			return
+		}
+		if err := validateSettings(st); err != nil {
+			replyErr(req.ID, err.Error())
+			return
+		}
+		if err := saveSettings(&st); err != nil {
+			replyErr(req.ID, err.Error())
+			return
+		}
+		reply(req.ID, st)
+	case "ext.ratiocolors.resetDefaults":
+		st := defaultSettings()
+		if err := saveSettings(&st); err != nil {
+			replyErr(req.ID, err.Error())
+			return
+		}
+		reply(req.ID, st)
+	default:
+		replyErr(req.ID, fmt.Sprintf("method not found: %s", req.Method))
 	}
 }
 
 func defaultSettings() settings {
 	return settings{
-		Enabled:   true,
-		LowMax:    1.0,
-		MidMax:    2.0,
-		LowColor:  "rgba(220, 80, 60, 0.18)",
-		MidColor:  "rgba(220, 160, 40, 0.16)",
-		HighColor: "rgba(60, 160, 90, 0.16)",
+		Enabled: true,
+		LowMax:  1.0,
+		MidMax:  2.0,
 	}
 }
 
 func validateSettings(st settings) error {
 	if st.LowMax < 0 || st.MidMax <= st.LowMax {
 		return fmt.Errorf("need 0 <= lowMax < midMax")
-	}
-	if strings.TrimSpace(st.LowColor) == "" || strings.TrimSpace(st.MidColor) == "" || strings.TrimSpace(st.HighColor) == "" {
-		return fmt.Errorf("colors required")
-	}
-	for _, c := range []string{st.LowColor, st.MidColor, st.HighColor} {
-		if len(c) > 64 || strings.ContainsAny(c, ";{}") {
-			return fmt.Errorf("invalid color %q", c)
-		}
 	}
 	return nil
 }
