@@ -1,17 +1,17 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.ratiocolors",
   "pages": [
     {
       "id": "colors",
-      "title": "Ratio Colors",
+      "title": "pages.colors.title",
       "route": "/ext/org.fleet.ratiocolors/colors"
     }
   ],
   "actions": [
     {
       "id": "reset-defaults",
-      "label": "Reset default thresholds",
+      "label": "actions.reset-defaults.label",
       "target": "global",
       "danger": true
     }
@@ -19,39 +19,39 @@
   "panels": [
     {
       "id": "ratiocolor-settings",
-      "title": "Ratio Colors",
+      "title": "panels.ratiocolor-settings.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
       "id": "ratiocolor-settings",
-      "title": "Ratio color thresholds",
-      "description": "Band thresholds only — low/mid/high colors come from the active theme (--fleet-ratio-*).",
+      "title": "forms.ratiocolor-settings.title",
+      "description": "forms.ratiocolor-settings.description",
       "fields": [
         {
           "name": "enabled",
-          "label": "Enabled",
+          "label": "forms.ratiocolor-settings.fields.enabled.label",
           "kind": "boolean",
-          "help": "Master switch for ratio coloring in the torrent list."
+          "help": "forms.ratiocolor-settings.fields.enabled.help"
         },
         {
           "name": "lowMax",
-          "label": "Low band max ratio (exclusive)",
+          "label": "forms.ratiocolor-settings.fields.lowMax.label",
           "kind": "number",
           "required": true,
           "step": 0.01,
-          "placeholder": "1.0",
-          "help": "Decimals allowed (e.g. 0.5 or 1). Ratios below this use the theme low color."
+          "placeholder": "forms.ratiocolor-settings.fields.lowMax.placeholder",
+          "help": "forms.ratiocolor-settings.fields.lowMax.help"
         },
         {
           "name": "midMax",
-          "label": "Mid band max ratio (exclusive)",
+          "label": "forms.ratiocolor-settings.fields.midMax.label",
           "kind": "number",
           "required": true,
           "step": 0.01,
-          "placeholder": "2.0",
-          "help": "Decimals allowed (e.g. 1.5 or 2). Must be greater than the low max."
+          "placeholder": "forms.ratiocolor-settings.fields.midMax.placeholder",
+          "help": "forms.ratiocolor-settings.fields.midMax.help"
         }
       ]
     }

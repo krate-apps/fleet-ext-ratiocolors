@@ -1,0 +1,15 @@
+{
+  "actions.reset-defaults.label": "Reset default thresholds",
+  "forms.ratiocolor-settings.description": "Band thresholds only — low/mid/high colors come from the active theme (--fleet-ratio-*).",
+  "forms.ratiocolor-settings.fields.enabled.help": "Master switch for ratio coloring in the torrent list.",
+  "forms.ratiocolor-settings.fields.enabled.label": "Enabled",
+  "forms.ratiocolor-settings.fields.lowMax.help": "Decimals allowed (e.g. 0.5 or 1). Ratios below this use the theme low color.",
+  "forms.ratiocolor-settings.fields.lowMax.label": "Low band max ratio (exclusive)",
+  "forms.ratiocolor-settings.fields.lowMax.placeholder": "1.0",
+  "forms.ratiocolor-settings.fields.midMax.help": "Decimals allowed (e.g. 1.5 or 2). Must be greater than the low max.",
+  "forms.ratiocolor-settings.fields.midMax.label": "Mid band max ratio (exclusive)",
+  "forms.ratiocolor-settings.fields.midMax.placeholder": "2.0",
+  "forms.ratiocolor-settings.title": "Ratio color thresholds",
+  "pages.colors.title": "Ratio Colors",
+  "panels.ratiocolor-settings.title": "Ratio Colors"
+}

@@ -1,0 +1,15 @@
+{
+  "actions.reset-defaults.label": "Réinitialiser les seuils par défaut",
+  "forms.ratiocolor-settings.description": "Seuils de bandes uniquement — les couleurs bas/moyen/haut viennent du thème actif (--fleet-ratio-*).",
+  "forms.ratiocolor-settings.fields.enabled.help": "Interrupteur principal du coloriage de ratio dans la liste des torrents.",
+  "forms.ratiocolor-settings.fields.enabled.label": "Activé",
+  "forms.ratiocolor-settings.fields.lowMax.help": "Décimales autorisées (ex. 0,5 ou 1). Les ratios en dessous utilisent la couleur basse du thème.",
+  "forms.ratiocolor-settings.fields.lowMax.label": "Ratio max bande basse (exclusif)",
+  "forms.ratiocolor-settings.fields.lowMax.placeholder": "1.0",
+  "forms.ratiocolor-settings.fields.midMax.help": "Décimales autorisées (ex. 1,5 ou 2). Doit être supérieur au max bas.",
+  "forms.ratiocolor-settings.fields.midMax.label": "Ratio max bande moyenne (exclusif)",
+  "forms.ratiocolor-settings.fields.midMax.placeholder": "2.0",
+  "forms.ratiocolor-settings.title": "Seuils de couleur de ratio",
+  "pages.colors.title": "Couleurs de ratio",
+  "panels.ratiocolor-settings.title": "Couleurs de ratio"
+}
